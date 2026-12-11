@@ -52,6 +52,14 @@
             android:onClick="consultarCotizaciones" />
 
         <Button
+            android:id="@+id/btnPerfil"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/perfil_titulo"
+            android:onClick="abrirPerfil" />
+
+        <Button
             android:id="@+id/btnConsultarPolizas"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

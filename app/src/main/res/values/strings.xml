@@ -238,4 +238,25 @@
     <string name="cobertura_seleccionada">Cobertura seleccionada: %1$s\nPrima calculada: %2$s</string>
     <string name="cobertura_seleccion_correcta">Cobertura seleccionada correctamente</string>
     <string name="error_cobertura_requerida">Seleccioná una cobertura</string>
+
+    <!-- Perfil del productor -->
+    <string name="perfil_titulo">Mi perfil</string>
+    <string name="perfil_subtitulo">Datos del productor de seguros</string>
+    <string name="perfil_nombre">Nombre</string>
+    <string name="perfil_apellido">Apellido</string>
+    <string name="perfil_dni">DNI</string>
+    <string name="perfil_matricula">Matrícula de productor</string>
+    <string name="perfil_telefono">Teléfono</string>
+    <string name="perfil_email">Correo electrónico</string>
+    <string name="perfil_guardar">Guardar cambios</string>
+
+    <string name="perfil_error_campos">Completá todos los campos</string>
+    <string name="perfil_guardado_correctamente">Perfil guardado correctamente</string>
+    <string name="perfil_error_guardado">Error al guardar el perfil</string>
+
+    <string name="perfil_error_carga">Error al cargar los datos del perfil</string>
+
+    <string name="perfil_error_dni">Ingresá un DNI válido</string>
+    <string name="perfil_error_matricula">Ingresá una matrícula válida</string>
+    <string name="perfil_error_telefono">Ingresá un teléfono válido</string>
 </resources>

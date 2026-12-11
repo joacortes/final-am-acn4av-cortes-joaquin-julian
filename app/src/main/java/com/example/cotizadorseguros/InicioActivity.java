@@ -33,6 +33,9 @@ public class InicioActivity extends AppCompatActivity {
         if (usuarioActual != null) {
             txtEmailUsuario.setText(usuarioActual.getEmail());
         }
+
+
+
     }
 
     public void nuevaCotizacion(View view) {
@@ -73,6 +76,15 @@ public class InicioActivity extends AppCompatActivity {
         Intent intent = new Intent(
                 InicioActivity.this,
                 ConsultaPolizasActivity.class
+        );
+
+        startActivity(intent);
+    }
+
+    public void abrirPerfil(View view) {
+        Intent intent = new Intent(
+                InicioActivity.this,
+                PerfilActivity.class
         );
 
         startActivity(intent);
