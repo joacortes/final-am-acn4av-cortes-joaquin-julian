@@ -266,4 +266,10 @@
     <string name="recuperar_email_invalido">Ingresá un correo electrónico válido</string>
     <string name="recuperar_email_enviado">Si existe una cuenta asociada, recibirás un correo para restablecer tu contraseña</string>
     <string name="recuperar_error">No se pudo procesar la solicitud</string>
+
+    <!-- Panel de inicio -->
+    <string name="inicio_bienvenida_productor">¡Bienvenido, %1$s!</string>
+    <string name="inicio_matricula_productor">Matrícula: %1$s</string>
+    <string name="inicio_perfil_incompleto">Completá tu perfil de productor</string>
+    <string name="inicio_error_perfil">Error al cargar los datos del productor</string>
 </resources>
