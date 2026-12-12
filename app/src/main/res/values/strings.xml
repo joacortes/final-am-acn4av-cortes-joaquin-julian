@@ -291,4 +291,8 @@
     <!-- Validaciones del vehículo -->
     <string name="vehiculo_error_patente">Ingresá una patente válida (ABC123 o AB123CD)</string>
     <string name="vehiculo_error_anio">Ingresá un año de fabricación válido</string>
+
+    <!-- Presentación de la aplicación -->
+    <string name="app_subtitulo">Gestión para productores de seguros</string>
+    <string name="registro_subtitulo">Creá tu cuenta para comenzar a operar</string>
 </resources>
