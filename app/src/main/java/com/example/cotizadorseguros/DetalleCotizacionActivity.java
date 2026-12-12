@@ -188,6 +188,29 @@ public class DetalleCotizacionActivity extends AppCompatActivity {
 
         String estadoTexto;
 
+        Timestamp fechaCreacion =
+                documento.getTimestamp("fechaCreacion");
+
+        SimpleDateFormat formatoFechaCreacion =
+                new SimpleDateFormat(
+                        "dd/MM/yyyy HH:mm",
+                        new Locale("es", "AR")
+                );
+
+        String fechaCreacionTexto =
+                fechaCreacion != null
+                        ? formatoFechaCreacion.format(fechaCreacion.toDate())
+                        : getString(R.string.dato_no_disponible);
+
+        detalle.append("\n");
+
+        detalle.append(
+                getString(
+                        R.string.consulta_fecha_creacion,
+                        fechaCreacionTexto
+                )
+        );
+
         if ("emitida".equals(documento.get("estado"))) {
             estadoTexto = getString(R.string.estado_emitida);
         } else {
