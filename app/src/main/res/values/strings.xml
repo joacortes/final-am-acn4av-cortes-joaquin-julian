@@ -259,4 +259,11 @@
     <string name="perfil_error_dni">Ingresá un DNI válido</string>
     <string name="perfil_error_matricula">Ingresá una matrícula válida</string>
     <string name="perfil_error_telefono">Ingresá un teléfono válido</string>
+
+    <!-- Recuperación de contraseña -->
+    <string name="login_recuperar_password">¿Olvidaste tu contraseña?</string>
+    <string name="recuperar_error_email">Ingresá tu correo electrónico</string>
+    <string name="recuperar_email_invalido">Ingresá un correo electrónico válido</string>
+    <string name="recuperar_email_enviado">Si existe una cuenta asociada, recibirás un correo para restablecer tu contraseña</string>
+    <string name="recuperar_error">No se pudo procesar la solicitud</string>
 </resources>

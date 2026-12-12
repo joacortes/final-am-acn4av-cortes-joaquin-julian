@@ -54,6 +54,13 @@
             android:onClick="loginAction" />
 
         <Button
+            android:id="@+id/btnRecuperarPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/login_recuperar_password"
+            android:onClick="recuperarPassword" />
+
+        <Button
             android:id="@+id/btnRegistrarse"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

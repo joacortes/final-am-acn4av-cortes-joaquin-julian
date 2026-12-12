@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.Toast;
+import android.util.Patterns;
 
 import com.google.firebase.auth.FirebaseAuth;
 
@@ -82,5 +83,46 @@ public class LoginActivity extends AppCompatActivity {
     public void goToSignup(View view) {
         Intent intent = new Intent(LoginActivity.this, SignupActivity.class);
         startActivity(intent);
+    }
+
+    public void recuperarPassword(View view) {
+
+        String email = inputEmail.getText()
+                .toString()
+                .trim();
+
+        if (email.isEmpty()) {
+            inputEmail.setError(
+                    getString(R.string.recuperar_error_email)
+            );
+            return;
+        }
+
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            inputEmail.setError(
+                    getString(R.string.recuperar_email_invalido)
+            );
+            return;
+        }
+
+        mAuth.sendPasswordResetEmail(email)
+                .addOnSuccessListener(unused -> {
+
+                    Toast.makeText(
+                            this,
+                            R.string.recuperar_email_enviado,
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                })
+                .addOnFailureListener(e -> {
+
+                    Toast.makeText(
+                            this,
+                            R.string.recuperar_error,
+                            Toast.LENGTH_LONG
+                    ).show();
+
+                });
     }
 }
