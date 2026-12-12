@@ -1,9 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="azul_principal">#163A5F</color>
-    <color name="azul_secundario">#245B86</color>
-    <color name="fondo_pantalla">#F5F7F9</color>
-    <color name="texto_principal">#202124</color>
-    <color name="texto_secundario">#5F6368</color>
-    <color name="cotizacion_fondo">#F3F4F6</color>
+
+    <!-- Colores principales -->
+    <color name="azul_principal">#16324F</color>
+    <color name="azul_secundario">#2563EB</color>
+
+    <!-- Fondos -->
+    <color name="fondo_pantalla">#F4F7FB</color>
+    <color name="cotizacion_fondo">#FFFFFF</color>
+
+    <!-- Textos -->
+    <color name="texto_principal">#1E293B</color>
+    <color name="texto_secundario">#64748B</color>
+    <color name="blanco">#FFFFFF</color>
+
+    <!-- Estados -->
+    <color name="verde_exito">#15803D</color>
+    <color name="rojo_error">#DC2626</color>
+    <color name="amarillo_pendiente">#B45309</color>
+
+    <!-- Bordes -->
+    <color name="borde_tarjeta">#DCE3EB</color>
+
 </resources>

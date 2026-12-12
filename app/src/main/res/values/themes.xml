@@ -1,9 +1,24 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.CotizadorSeguros" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+<resources>
+
+    <style name="Base.Theme.CotizadorSeguros"
+        parent="Theme.Material3.Light.NoActionBar">
+
+        <item name="colorPrimary">@color/azul_principal</item>
+        <item name="colorOnPrimary">@color/blanco</item>
+
+        <item name="colorSecondary">@color/azul_secundario</item>
+        <item name="colorOnSecondary">@color/blanco</item>
+
+        <item name="android:windowBackground">@color/fondo_pantalla</item>
+
+        <item name="colorSurface">@color/cotizacion_fondo</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+
+        <item name="colorError">@color/rojo_error</item>
+
     </style>
 
-    <style name="Theme.CotizadorSeguros" parent="Base.Theme.CotizadorSeguros" />
+    <style name="Theme.CotizadorSeguros"
+        parent="Base.Theme.CotizadorSeguros" />
+
 </resources>
