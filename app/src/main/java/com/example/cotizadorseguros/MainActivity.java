@@ -19,6 +19,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import java.util.ArrayList;
+import android.util.Patterns;
 
 
 public class MainActivity extends AppCompatActivity {
@@ -235,6 +236,12 @@ public class MainActivity extends AppCompatActivity {
                     ).show();
                     return;
                 }
+                if (!telefono.matches("[0-9]{10,15}")) {
+                    inputTelefono.setError(
+                            getString(R.string.asegurado_error_telefono)
+                    );
+                    return;
+                }
                 // 1) CAMBIO EN MEMORIA
                 telefonosAdicionales.add(telefono);
                 // 2) Limpiamos el campo de entrada
@@ -290,6 +297,14 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            inputEmail.setError(
+                    getString(R.string.asegurado_error_email)
+            );
+            inputEmail.requestFocus();
+            return;
+        }
+
         if (telefono.isEmpty() && telefonosAdicionales.isEmpty()) {
 
             Toast.makeText(
@@ -298,6 +313,16 @@ public class MainActivity extends AppCompatActivity {
                     Toast.LENGTH_SHORT
             ).show();
 
+            return;
+        }
+
+        if (!telefono.isEmpty()
+                && !telefono.matches("[0-9]{10,15}")) {
+
+            inputTelefono.setError(
+                    getString(R.string.asegurado_error_telefono)
+            );
+            inputTelefono.requestFocus();
             return;
         }
 
@@ -332,6 +357,14 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
 
+            if (!dni.matches("[0-9]{7,8}")) {
+                inputDni.setError(
+                        getString(R.string.asegurado_error_dni)
+                );
+                inputDni.requestFocus();
+                return;
+            }
+
             intent.putExtra("nombre", nombre);
             intent.putExtra("apellido", apellido);
             intent.putExtra("dni", dni);
@@ -356,6 +389,14 @@ public class MainActivity extends AppCompatActivity {
                         Toast.LENGTH_SHORT
                 ).show();
 
+                return;
+            }
+
+            if (!cuit.matches("[0-9]{11}")) {
+                inputCuit.setError(
+                        getString(R.string.asegurado_error_cuit)
+                );
+                inputCuit.requestFocus();
                 return;
             }
 

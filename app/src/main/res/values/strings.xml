@@ -281,4 +281,10 @@
     <string name="inicio_error_estadisticas">Error al cargar las estadísticas</string>
     <string name="inicio_cargando_estadisticas">Cargando estadísticas...</string>
     <string name="consulta_fecha_creacion">Fecha de creación: %1$s</string>
+
+    <!-- Validaciones del asegurado -->
+    <string name="asegurado_error_email">Ingresá un correo electrónico válido</string>
+    <string name="asegurado_error_telefono">Ingresá un teléfono de entre 10 y 15 dígitos</string>
+    <string name="asegurado_error_dni">El DNI debe tener 7 u 8 dígitos</string>
+    <string name="asegurado_error_cuit">El CUIT debe tener 11 dígitos</string>
 </resources>
