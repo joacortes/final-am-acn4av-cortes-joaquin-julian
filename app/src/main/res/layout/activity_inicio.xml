@@ -8,125 +8,130 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
-        <TextView
-            android:id="@+id/txtBienvenida"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/bienvenida"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:gravity="center" />
-
-        <TextView
-            android:id="@+id/txtMatriculaProductor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:textSize="16sp"
-            android:layout_marginBottom="24dp" />
-
-        <TextView
-            android:id="@+id/txtEmailUsuario"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            tools:text="usuario@email.com"
-            android:gravity="center"
-            android:layout_marginTop="8dp" />
-
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/fondo_cotizacion"
-            android:padding="@dimen/margin_normal"
-            android:layout_marginTop="@dimen/margin_normal">
+            android:padding="@dimen/padding_pantalla">
 
             <TextView
+                android:id="@+id/txtBienvenida"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/inicio_estadisticas"
-                android:textSize="20sp"
+                android:text="@string/bienvenida"
+                android:textSize="26sp"
                 android:textStyle="bold"
                 android:gravity="center" />
 
             <TextView
-                android:id="@+id/txtCantidadCotizaciones"
+                android:id="@+id/txtMatriculaProductor"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" />
+                android:gravity="center"
+                android:textSize="16sp"
+                android:layout_marginBottom="24dp" />
 
             <TextView
-                android:id="@+id/txtCantidadPolizas"
+                android:id="@+id/txtEmailUsuario"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                tools:text="usuario@email.com"
+                android:gravity="center"
                 android:layout_marginTop="8dp" />
 
-            <TextView
-                android:id="@+id/txtTotalPrimas"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/margin_normal"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <TextView
-                android:id="@+id/txtTotalComisiones"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/inicio_estadisticas"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/txtCantidadCotizaciones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp" />
+
+                <TextView
+                    android:id="@+id/txtCantidadPolizas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/txtTotalPrimas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/txtTotalComisiones"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp" />
+
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btnNuevaCotizacion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:text="@string/btn_nueva_cotizacion"
+                android:layout_marginTop="32dp"
+                android:onClick="nuevaCotizacion" />
+
+            <Button
+                android:id="@+id/btnConsultarCotizaciones"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_consultar_cotizaciones"
+                android:layout_marginTop="12dp"
+                android:onClick="consultarCotizaciones" />
+
+            <Button
+                android:id="@+id/btnPerfil"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/perfil_titulo"
+                android:onClick="abrirPerfil" />
+
+            <Button
+                android:id="@+id/btnConsultarPolizas"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_chico"
+                android:text="@string/inicio_polizas"
+                android:onClick="consultarPolizas" />
+
+            <Button
+                android:id="@+id/btnCerrarSesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/btn_cerrar_sesion"
+                android:layout_marginTop="12dp"
+                android:onClick="cerrarSesion" />
+
+
 
         </LinearLayout>
-
-        <Button
-            android:id="@+id/btnNuevaCotizacion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_nueva_cotizacion"
-            android:layout_marginTop="32dp"
-            android:onClick="nuevaCotizacion" />
-
-        <Button
-            android:id="@+id/btnConsultarCotizaciones"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_consultar_cotizaciones"
-            android:layout_marginTop="12dp"
-            android:onClick="consultarCotizaciones" />
-
-        <Button
-            android:id="@+id/btnPerfil"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="@string/perfil_titulo"
-            android:onClick="abrirPerfil" />
-
-        <Button
-            android:id="@+id/btnConsultarPolizas"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/margin_chico"
-            android:text="@string/inicio_polizas"
-            android:onClick="consultarPolizas" />
-
-        <Button
-            android:id="@+id/btnCerrarSesion"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/btn_cerrar_sesion"
-            android:layout_marginTop="12dp"
-            android:onClick="cerrarSesion" />
-
-
-
-    </LinearLayout>
-
+    </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>
