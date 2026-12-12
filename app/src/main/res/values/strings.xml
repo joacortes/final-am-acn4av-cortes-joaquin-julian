@@ -295,4 +295,6 @@
     <!-- Presentación de la aplicación -->
     <string name="app_subtitulo">Gestión para productores de seguros</string>
     <string name="registro_subtitulo">Creá tu cuenta para comenzar a operar</string>
+
+    <string name="registro_volver_login">Volver al inicio de sesión</string>
 </resources>

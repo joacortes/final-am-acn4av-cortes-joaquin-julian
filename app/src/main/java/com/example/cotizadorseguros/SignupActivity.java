@@ -61,4 +61,8 @@ public class SignupActivity extends AppCompatActivity {
                     }
                 });
     }
+
+    public void volverLogin(View view) {
+        finish();
+    }
 }
