@@ -23,6 +23,8 @@ import java.util.Locale;
 import java.util.ArrayList;
 import com.google.firebase.firestore.SetOptions;
 
+import com.google.firebase.firestore.FieldValue;
+
 public class ResumenActivity extends AppCompatActivity {
     private TextView txtResumenAsegurado;
     private TextView txtResumenVehiculo;
@@ -185,6 +187,11 @@ public class ResumenActivity extends AppCompatActivity {
 
         if (!getIntent().hasExtra("cotizacionId")) {
             cotizacion.put("estado", "cotizada");
+
+            cotizacion.put(
+                    "fechaCreacion",
+                    FieldValue.serverTimestamp()
+            );
         }
 
         String[] camposPoliza = {

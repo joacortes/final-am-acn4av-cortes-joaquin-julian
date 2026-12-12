@@ -22,6 +22,9 @@ import android.content.Intent;
 import android.widget.Spinner;
 import java.text.Normalizer;
 
+import com.google.firebase.Timestamp;
+import java.text.SimpleDateFormat;
+
 public class ConsultaCotizacionesActivity extends AppCompatActivity {
 
     private FirebaseFirestore db;
@@ -117,6 +120,9 @@ public class ConsultaCotizacionesActivity extends AppCompatActivity {
                 String marca = documento.getString("marca");
                 String modelo = documento.getString("modelo");
                 String cobertura = documento.getString("cobertura");
+                Timestamp fechaCreacion = documento.getTimestamp("fechaCreacion");
+                SimpleDateFormat formatoFecha = new SimpleDateFormat("dd/MM/yyyy HH:mm", new Locale("es", "AR"));
+                String fechaCreacionTexto = fechaCreacion != null ? formatoFecha.format(fechaCreacion.toDate()) : getString(R.string.dato_no_disponible);
                 Double sumaAsegurada = documento.getDouble("sumaAsegurada");
                 Double prima = documento.getDouble("prima");
                 NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(new Locale("es", "AR"));
@@ -197,6 +203,8 @@ public class ConsultaCotizacionesActivity extends AppCompatActivity {
                 );
 
                 txtCotizacion.setText(getString(R.string.consulta_numero_tarjeta, documento.getId())
+                        + "\n"
+                        + getString(R.string.consulta_fecha_creacion, fechaCreacionTexto)
                         + "\n\n"
                         + asegurado
                         + "\n"
