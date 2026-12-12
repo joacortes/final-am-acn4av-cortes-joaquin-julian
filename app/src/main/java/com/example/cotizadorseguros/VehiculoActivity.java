@@ -29,6 +29,8 @@ import okhttp3.Response;
 import android.widget.ArrayAdapter;
 import android.widget.AdapterView;
 import java.math.BigDecimal;
+import java.util.Locale;
+import java.util.Calendar;
 
 public class VehiculoActivity extends AppCompatActivity {
     private Spinner spinnerMarca;
@@ -304,7 +306,12 @@ public class VehiculoActivity extends AppCompatActivity {
             return;
         }
 
-        String patente = inputPatente.getText().toString().trim();
+        String patente = inputPatente.getText()
+                .toString()
+                .trim()
+                .toUpperCase(Locale.ROOT)
+                .replace(" ", "")
+                .replace("-", "");
         String marca = spinnerMarca.getSelectedItem().toString();
         String modelo = spinnerModelo.getSelectedItem().toString();
         String anio = inputAnio.getText().toString().trim();
@@ -313,6 +320,45 @@ public class VehiculoActivity extends AppCompatActivity {
 
         if (patente.isEmpty() || marca.isEmpty() || modelo.isEmpty() || anio.isEmpty() || uso.isEmpty() || sumaAseguradaTexto.isEmpty()) {
             Toast.makeText(this, R.string.error_datos_vehiculo  , Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        if (!patente.matches("([A-Z]{3}[0-9]{3}|[A-Z]{2}[0-9]{3}[A-Z]{2})")) {
+
+            inputPatente.setError(
+                    getString(R.string.vehiculo_error_patente)
+            );
+
+            inputPatente.requestFocus();
+            return;
+        }
+
+        int anioVehiculo;
+
+        try {
+            anioVehiculo = Integer.parseInt(anio);
+
+        } catch (NumberFormatException e) {
+
+            inputAnio.setError(
+                    getString(R.string.vehiculo_error_anio)
+            );
+
+            inputAnio.requestFocus();
+            return;
+        }
+
+        int anioActual = Calendar.getInstance()
+                .get(Calendar.YEAR);
+
+        if (anioVehiculo < 1900
+                || anioVehiculo > anioActual + 1) {
+
+            inputAnio.setError(
+                    getString(R.string.vehiculo_error_anio)
+            );
+
+            inputAnio.requestFocus();
             return;
         }
 

@@ -287,4 +287,8 @@
     <string name="asegurado_error_telefono">Ingresá un teléfono de entre 10 y 15 dígitos</string>
     <string name="asegurado_error_dni">El DNI debe tener 7 u 8 dígitos</string>
     <string name="asegurado_error_cuit">El CUIT debe tener 11 dígitos</string>
+
+    <!-- Validaciones del vehículo -->
+    <string name="vehiculo_error_patente">Ingresá una patente válida (ABC123 o AB123CD)</string>
+    <string name="vehiculo_error_anio">Ingresá un año de fabricación válido</string>
 </resources>
