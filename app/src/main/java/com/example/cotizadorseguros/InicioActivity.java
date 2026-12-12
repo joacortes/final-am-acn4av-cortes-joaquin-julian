@@ -15,6 +15,9 @@ import android.widget.Toast;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+import java.text.NumberFormat;
+import java.util.Locale;
 
 public class InicioActivity extends AppCompatActivity {
 
@@ -24,6 +27,11 @@ public class InicioActivity extends AppCompatActivity {
     private TextView txtBienvenida;
     private TextView txtMatriculaProductor;
     private TextView txtEmailUsuario;
+
+    private TextView txtCantidadCotizaciones;
+    private TextView txtCantidadPolizas;
+    private TextView txtTotalPrimas;
+    private TextView txtTotalComisiones;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -37,6 +45,10 @@ public class InicioActivity extends AppCompatActivity {
         txtBienvenida = findViewById(R.id.txtBienvenida);
         txtMatriculaProductor = findViewById(R.id.txtMatriculaProductor);
         txtEmailUsuario = findViewById(R.id.txtEmailUsuario);
+        txtCantidadCotizaciones = findViewById(R.id.txtCantidadCotizaciones);
+        txtCantidadPolizas = findViewById(R.id.txtCantidadPolizas);
+        txtTotalPrimas = findViewById(R.id.txtTotalPrimas);
+        txtTotalComisiones = findViewById(R.id.txtTotalComisiones);
 
         // Obtener usuario autenticado
         FirebaseUser usuarioActual = mAuth.getCurrentUser();
@@ -156,10 +168,112 @@ public class InicioActivity extends AppCompatActivity {
                 });
     }
 
+    private void cargarEstadisticas() {
+
+        FirebaseUser usuarioActual = mAuth.getCurrentUser();
+
+        if (usuarioActual == null) {
+            return;
+        }
+
+        txtCantidadCotizaciones.setText(
+                R.string.inicio_cargando_estadisticas
+        );
+
+        txtCantidadPolizas.setText("");
+        txtTotalPrimas.setText("");
+        txtTotalComisiones.setText("");
+
+        db.collection("cotizaciones")
+                .whereEqualTo("usuarioUid", usuarioActual.getUid())
+                .get()
+                .addOnSuccessListener(documentos -> {
+
+                    int cantidadCotizaciones = 0;
+                    int cantidadPolizas = 0;
+
+                    double totalPrimas = 0;
+                    double totalComisiones = 0;
+
+                    for (QueryDocumentSnapshot documento : documentos) {
+
+                        String estado = documento.getString("estado");
+
+                        if (estado == null || "cotizada".equals(estado)) {
+
+                            cantidadCotizaciones++;
+
+                        } else if ("emitida".equals(estado)) {
+
+                            cantidadPolizas++;
+
+                            Double prima = documento.getDouble("prima");
+                            Double comision = documento.getDouble("comision");
+
+                            if (prima != null) {
+                                totalPrimas += prima;
+                            }
+
+                            if (comision != null) {
+                                totalComisiones += comision;
+                            }
+                        }
+                    }
+
+                    NumberFormat formatoMoneda =
+                            NumberFormat.getCurrencyInstance(
+                                    new Locale("es", "AR")
+                            );
+
+                    txtCantidadCotizaciones.setText(
+                            getString(
+                                    R.string.inicio_cantidad_cotizaciones,
+                                    cantidadCotizaciones
+                            )
+                    );
+
+                    txtCantidadPolizas.setText(
+                            getString(
+                                    R.string.inicio_cantidad_polizas,
+                                    cantidadPolizas
+                            )
+                    );
+
+                    txtTotalPrimas.setText(
+                            getString(
+                                    R.string.inicio_total_primas,
+                                    formatoMoneda.format(totalPrimas)
+                            )
+                    );
+
+                    txtTotalComisiones.setText(
+                            getString(
+                                    R.string.inicio_total_comisiones,
+                                    formatoMoneda.format(totalComisiones)
+                            )
+                    );
+
+                })
+                .addOnFailureListener(e -> {
+
+                    txtCantidadCotizaciones.setText(
+                            R.string.inicio_error_estadisticas
+                    );
+
+                    Toast.makeText(
+                            this,
+                            R.string.inicio_error_estadisticas,
+                            Toast.LENGTH_SHORT
+                    ).show();
+
+                });
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
 
         cargarDatosProductor();
+        cargarEstadisticas();
     }
 }

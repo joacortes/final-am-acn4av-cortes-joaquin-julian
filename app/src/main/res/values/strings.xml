@@ -272,4 +272,12 @@
     <string name="inicio_matricula_productor">Matrícula: %1$s</string>
     <string name="inicio_perfil_incompleto">Completá tu perfil de productor</string>
     <string name="inicio_error_perfil">Error al cargar los datos del productor</string>
+    <!-- Estadísticas del productor -->
+    <string name="inicio_estadisticas">Mi producción</string>
+    <string name="inicio_cantidad_cotizaciones">Cotizaciones pendientes: %1$d</string>
+    <string name="inicio_cantidad_polizas">Pólizas emitidas: %1$d</string>
+    <string name="inicio_total_primas">Primas emitidas: %1$s</string>
+    <string name="inicio_total_comisiones">Comisiones: %1$s</string>
+    <string name="inicio_error_estadisticas">Error al cargar las estadísticas</string>
+    <string name="inicio_cargando_estadisticas">Cargando estadísticas...</string>
 </resources>
