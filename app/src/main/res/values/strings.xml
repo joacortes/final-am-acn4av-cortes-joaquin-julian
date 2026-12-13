@@ -2,32 +2,32 @@
     <string name="app_name">Cotizador Seguros</string>
     <string name="titulo_asegurado">Datos del asegurado</string>
     <string name="subtitulo_tipo_persona">Tipo de persona</string>
-    <string name="persona_fisica">Persona Fisica</string>
-    <string name="persona_juridica">Persona Juridica</string>
+    <string name="persona_fisica">Persona física</string>
+    <string name="persona_juridica">Persona jurídica</string>
 
     <string name="hint_nombre">Nombre</string>
     <string name="hint_apellido">Apellido</string>
     <string name="hint_dni">DNI</string>
     <string name="hint_fecha_nacimiento">Fecha de nacimiento</string>
 
-    <string name="hint_razon_social">Razon social</string>
+    <string name="hint_razon_social">Razón social</string>
     <string name="hint_cuit">CUIT</string>
-    <string name="hint_nombre_fantasia">Nombre de fantasia</string>
+    <string name="hint_nombre_fantasia">Nombre de fantasía</string>
 
     <string name="subtitulo_contacto">Datos de contacto</string>
     <string name="hint_email">Email</string>
-    <string name="hint_telefono">Telefono</string>
-    <string name="hint_telefono_adicional">Telefono adicional</string>
-    <string name="btn_agregar_telefono">+ Agregar telefono</string>
+    <string name="hint_telefono">Teléfono</string>
+
+    <string name="hint_telefono_adicional">Teléfono adicional</string>
 
     <string name="subtitulo_domicilio">Domicilio</string>
     <string name="hint_calle">Calle</string>
-    <string name="hint_numero">Numero</string>
+    <string name="hint_numero">Número</string>
     <string name="hint_localidad">Localidad</string>
 
-    <string name="btn_guardar">Guardar asegurado</string>
-    <string name="error_tipo_persona">Selecciona un tipo de persona</string>
-    <string name="error_campos">Completa los campos obligatorios</string>
+
+    <string name="error_tipo_persona">Seleccioná un tipo de persona</string>
+    <string name="error_campos">Completá los campos obligatorios</string>
     <string name="asegurado_guardado">Asegurado cargado correctamente</string>
 
     <string name="btn_eliminar">Eliminar</string>
@@ -41,7 +41,7 @@
 
     <string name="resumen_vehiculo">%1$s %2$s\nAño: %3$s\nPatente: %4$s\nUso: %5$s</string>
 
-    <string name="resumen_precio">$%1$.0f</string>
+
     <string name="responsabilidad_civil">Responsabilidad Civil</string>
     <string name="terceros_completo">Terceros Completo</string>
     <string name="todo_riesgo">Todo Riesgo</string>
@@ -89,7 +89,7 @@
     <string name="poliza_error_fecha">Seleccioná una fecha de vigencia igual o posterior a hoy.</string>
     <string name="poliza_error_opciones">Seleccioná la duración, la forma de pago y la condición impositiva.</string>
 
-    <string name="resumen_seccion_poliza">PÓLIZA</string>
+    <string name="resumen_seccion_poliza">Póliza</string>
 
     <string name="resumen_datos_poliza">Inicio de vigencia: %1$s\nDuración: %2$s\nForma de pago: %3$s\nCondición impositiva: %4$s\nProductor: %5$s</string>
 
@@ -104,7 +104,6 @@
 
 
     <string name="consulta_titulo">Consulta de cotizaciones</string>
-    <string name="consulta_buscar_numero">Número de cotización</string>
     <string name="consulta_buscar">Buscar</string>
     <string name="consulta_ver_todas">Ver todas mis cotizaciones</string>
     <string name="consulta_cargando">Cargando cotizaciones…</string>
@@ -149,7 +148,7 @@
     <string name="detalle_estado">Estado: %1$s</string>
 
     <string name="emision_boton">Emitir póliza</string>
-    <string name="emision_correcta">Póliza emitida: %1$s</string>
+
     <string name="emision_error">No se pudo emitir la póliza. Comprobá la conexión y los datos de la cotización.</string>
     <string name="emision_error_datos">La cotización necesita una vigencia desde hoy, una duración válida y una prima final válida.</string>
 
@@ -229,7 +228,7 @@
     <string name="error_datos_vehiculo">Completá todos los datos del vehículo</string>
 
     <!-- Cobertura -->
-    <string name="cobertura_titulo">Selección de Cobertura</string>
+    <string name="cobertura_titulo">Selección de cobertura</string>
     <string name="cobertura_vehiculo">Vehículo</string>
     <string name="cobertura_imagen_vehiculo">Imagen del vehículo</string>
     <string name="cobertura_sin_seleccion">Cobertura seleccionada: ninguna</string>
@@ -252,7 +251,7 @@
 
     <string name="perfil_error_campos">Completá todos los campos</string>
     <string name="perfil_guardado_correctamente">Perfil guardado correctamente</string>
-    <string name="perfil_error_guardado">Error al guardar el perfil</string>
+
 
     <string name="perfil_error_carga">Error al cargar los datos del perfil</string>
 
@@ -307,7 +306,6 @@
 
     <!-- Proceso de cotización -->
     <string name="cotizacion_titulo">Nueva cotización</string>
-    <string name="cotizacion_paso">Paso %1$d de %2$d</string>
     <string name="cotizacion_paso_asegurado">Paso 1 de 6</string>
 
     <!-- Diseño de datos de póliza -->
@@ -377,4 +375,6 @@
 
     <!-- Confirmación de guardado -->
     <string name="guardada_subtitulo">La cotización se guardó correctamente.</string>
+
+    <string name="btn_agregar_telefono">+ Agregar teléfono</string>
 </resources>

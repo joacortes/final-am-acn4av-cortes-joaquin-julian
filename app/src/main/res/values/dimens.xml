@@ -24,7 +24,8 @@
     <dimen name="grosor_borde">1dp</dimen>
     <dimen name="padding_tarjeta">16dp</dimen>
 
+    <!-- Imágenes -->
     <dimen name="imagen_formulario_size">80dp</dimen>
-
     <dimen name="imagen_vehiculo_altura">200dp</dimen>
+
 </resources>
