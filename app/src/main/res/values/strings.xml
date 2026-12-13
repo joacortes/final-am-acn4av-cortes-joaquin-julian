@@ -297,4 +297,6 @@
     <string name="registro_subtitulo">Creá tu cuenta para comenzar a operar</string>
 
     <string name="registro_volver_login">Volver al inicio de sesión</string>
+
+    <string name="inicio_acciones">Acciones principales</string>
 </resources>
