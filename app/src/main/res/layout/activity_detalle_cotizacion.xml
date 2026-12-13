@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    tools:context=".DetalleCotizacionActivity">
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,72 +25,134 @@
             android:orientation="vertical"
             android:padding="@dimen/padding_pantalla">
 
+            <!-- Encabezado -->
+
             <TextView
+                android:id="@+id/txtTituloDetalle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/detalle_cotizacion_titulo"
                 android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
+                android:gravity="center" />
+
+            <!-- Estado de la operación -->
+
+            <TextView
+                android:id="@+id/txtEstadoDetalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:padding="@dimen/margin_mediano"
                 android:gravity="center"
-                android:id="@+id/txtTituloDetalle" />
+                android:textStyle="bold"
+                android:textSize="@dimen/texto_normal_size"
+                android:visibility="gone"
+                tools:visibility="visible"
+                tools:text="Pendiente de emisión" />
+
+            <!-- Información de la operación -->
 
             <TextView
                 android:id="@+id/txtDetalleCotizacion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
+                android:layout_marginTop="@dimen/margin_grande"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
                 android:text="@string/detalle_cotizacion_cargando"
                 android:textSize="@dimen/texto_normal_size"
-                android:textIsSelectable="true" />
+                android:textColor="@color/texto_principal"
+                android:textIsSelectable="true"
+                android:lineSpacingExtra="@dimen/grosor_borde" />
+
+            <!-- Emitir póliza -->
 
             <Button
                 android:id="@+id/btnEmitirPoliza"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
+                android:minHeight="@dimen/altura_minima_boton"
+                android:layout_marginTop="@dimen/margin_grande"
                 android:text="@string/emision_boton"
-                android:enabled="false" />
+                android:enabled="false"
+                app:backgroundTint="@color/verde_exito" />
 
-            <Button
-                android:id="@+id/btnModificarPoliza"
+            <!-- Acciones de modificación -->
+
+            <LinearLayout
+                android:id="@+id/contenedorModificar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/detalle_modificar_poliza"
-                android:enabled="false" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <Button
-                android:id="@+id/btnModificarVehiculo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/detalle_modificar_vehiculo"
-                android:enabled="false" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/detalle_seccion_modificar"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
 
-            <Button
-                android:id="@+id/btnModificarCobertura"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/detalle_modificar_cobertura"
-                android:enabled="false" />
+                <Button
+                    android:id="@+id/btnModificarPoliza"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:text="@string/detalle_modificar_poliza"
+                    android:enabled="false" />
 
-            <Button
-                android:id="@+id/btnModificarCondiciones"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/detalle_modificar_condiciones"
-                android:enabled="false" />
+                <Button
+                    android:id="@+id/btnModificarVehiculo"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:layout_marginTop="@dimen/margin_chico"
+                    android:text="@string/detalle_modificar_vehiculo"
+                    android:enabled="false" />
+
+                <Button
+                    android:id="@+id/btnModificarCobertura"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:layout_marginTop="@dimen/margin_chico"
+                    android:text="@string/detalle_modificar_cobertura"
+                    android:enabled="false" />
+
+                <Button
+                    android:id="@+id/btnModificarCondiciones"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:layout_marginTop="@dimen/margin_chico"
+                    android:text="@string/detalle_modificar_condiciones"
+                    android:enabled="false" />
+
+            </LinearLayout>
+
+            <!-- Volver a la consulta -->
 
             <Button
                 android:id="@+id/btnVolverConsulta"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/altura_minima_boton"
                 android:layout_marginTop="@dimen/margin_normal"
                 android:text="@string/detalle_cotizacion_volver" />
 
         </LinearLayout>
+
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

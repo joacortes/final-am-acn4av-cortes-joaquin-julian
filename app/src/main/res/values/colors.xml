@@ -22,4 +22,8 @@
     <!-- Bordes -->
     <color name="borde_tarjeta">#DCE3EB</color>
 
+    <!-- Fondos de estados -->
+    <color name="fondo_estado_pendiente">#FEF3C7</color>
+    <color name="fondo_estado_emitida">#DCFCE7</color>
+
 </resources>

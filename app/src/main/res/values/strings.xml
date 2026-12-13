@@ -369,4 +369,9 @@
     <string name="polizas_subtitulo">Buscá y consultá tus pólizas emitidas</string>
     <string name="polizas_seccion_busqueda">Buscar pólizas</string>
     <string name="polizas_cantidad_resultados">Pólizas encontradas: %1$d</string>
+
+    <!-- Diseño de pantalla de detalle -->
+    <string name="detalle_estado_pendiente">Pendiente de emisión</string>
+    <string name="detalle_estado_emitida">Póliza emitida</string>
+    <string name="detalle_seccion_modificar">Modificar cotización</string>
 </resources>

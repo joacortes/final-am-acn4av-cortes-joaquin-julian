@@ -35,6 +35,7 @@ import java.util.Date;
 import java.util.HashMap;
 import android.view.View;
 import com.google.firebase.Timestamp;
+import androidx.core.content.ContextCompat;
 
 public class DetalleCotizacionActivity extends AppCompatActivity {
 
@@ -55,17 +56,14 @@ public class DetalleCotizacionActivity extends AppCompatActivity {
 
         if (modoPoliza) {
             TextView titulo = findViewById(R.id.txtTituloDetalle);
+
             titulo.setText(R.string.detalle_poliza_titulo);
 
             findViewById(R.id.btnEmitirPoliza)
                     .setVisibility(View.GONE);
 
-            findViewById(R.id.btnModificarCondiciones)
+            findViewById(R.id.contenedorModificar)
                     .setVisibility(View.GONE);
-
-            findViewById(R.id.btnModificarPoliza).setVisibility(View.GONE);
-            findViewById(R.id.btnModificarCobertura).setVisibility(View.GONE);
-            findViewById(R.id.btnModificarVehiculo).setVisibility(View.GONE);
         }
 
         findViewById(R.id.btnVolverConsulta).setOnClickListener(v -> finish());
@@ -158,6 +156,8 @@ public class DetalleCotizacionActivity extends AppCompatActivity {
                     mostrarCotizacion(documento);
                     cotizacionCargada = documento;
 
+                    actualizarEstadoVisual(documento);
+
                     boolean puedeOperar = documento.get("estado") == null || "cotizada".equals(documento.get("estado"));
 
                     findViewById(R.id.btnModificarCobertura).setEnabled(puedeOperar);
@@ -174,6 +174,64 @@ public class DetalleCotizacionActivity extends AppCompatActivity {
                         );
                     }
                 });
+    }
+
+    private void actualizarEstadoVisual(DocumentSnapshot documento) {
+
+        TextView txtEstadoDetalle =
+                findViewById(R.id.txtEstadoDetalle);
+
+        boolean emitida =
+                "emitida".equals(documento.get("estado"));
+
+        boolean puedeOperar =
+                documento.get("estado") == null
+                        || "cotizada".equals(documento.get("estado"));
+
+        txtEstadoDetalle.setVisibility(View.VISIBLE);
+
+        if (emitida) {
+
+            txtEstadoDetalle.setText(
+                    R.string.detalle_estado_emitida
+            );
+
+            txtEstadoDetalle.setTextColor(
+                    ContextCompat.getColor(this, R.color.verde_exito)
+            );
+
+            txtEstadoDetalle.setBackgroundResource(
+                    R.drawable.fondo_estado_emitida
+            );
+
+            TextView titulo = findViewById(R.id.txtTituloDetalle);
+            titulo.setText(R.string.detalle_poliza_titulo);
+
+        } else {
+
+            txtEstadoDetalle.setText(
+                    R.string.detalle_estado_pendiente
+            );
+
+            txtEstadoDetalle.setTextColor(
+                    ContextCompat.getColor(this, R.color.amarillo_pendiente)
+            );
+
+            txtEstadoDetalle.setBackgroundResource(
+                    R.drawable.fondo_estado_pendiente
+            );
+        }
+
+        int visibilidadAcciones =
+                puedeOperar && !modoPoliza
+                        ? View.VISIBLE
+                        : View.GONE;
+
+        findViewById(R.id.btnEmitirPoliza)
+                .setVisibility(visibilidadAcciones);
+
+        findViewById(R.id.contenedorModificar)
+                .setVisibility(visibilidadAcciones);
     }
 
     private void mostrarCotizacion(DocumentSnapshot documento) {
