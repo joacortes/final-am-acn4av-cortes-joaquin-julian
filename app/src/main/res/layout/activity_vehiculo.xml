@@ -7,6 +7,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
     tools:context=".VehiculoActivity">
 
     <ScrollView
@@ -24,91 +25,216 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/padding_pantalla">
+
+            <!-- Encabezado -->
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cotizacion_titulo"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cotizacion_paso_vehiculo"
+                android:textColor="@color/azul_secundario"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_chico" />
 
             <TextView
                 android:id="@+id/txtTituloVehiculo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/vehiculo_titulo"
-                android:textSize="28sp"
+                android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
                 android:gravity="center"
-                android:layout_marginBottom="16dp" />
+                android:layout_marginTop="@dimen/margin_normal"
+                android:layout_marginBottom="@dimen/margin_grande" />
 
-            <TextView
-                android:id="@+id/txtAsegurado"
+            <!-- Datos del asegurado -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/vehiculo_asegurado"
-                android:textSize="16sp"
-                android:layout_marginBottom="24dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta">
 
-            <EditText
-                android:id="@+id/inputPatente"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_seccion_asegurado"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtAsegurado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_asegurado"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:textColor="@color/texto_principal"
+                    android:layout_marginTop="@dimen/margin_chico" />
+
+            </LinearLayout>
+
+            <!-- Identificación del vehículo -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/vehiculo_patente"
-                android:inputType="textCapCharacters" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <TextView
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_seccion_identificacion"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_patente"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/inputPatente" />
+
+                <EditText
+                    android:id="@+id/inputPatente"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:inputType="textCapCharacters"
+                    android:importantForAutofill="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_marca"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:labelFor="@id/spinnerMarca" />
+
+                <Spinner
+                    android:id="@+id/spinnerMarca"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_modelo"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:labelFor="@id/spinnerModelo" />
+
+                <Spinner
+                    android:id="@+id/spinnerModelo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_anio"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:labelFor="@id/inputAnio" />
+
+                <EditText
+                    android:id="@+id/inputAnio"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:inputType="number"
+                    android:maxLength="4"
+                    android:importantForAutofill="no" />
+
+            </LinearLayout>
+
+            <!-- Características del riesgo -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/vehiculo_marca"
-                android:layout_marginTop="16dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <Spinner
-                android:id="@+id/spinnerMarca"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_seccion_riesgo"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/vehiculo_modelo"
-                android:layout_marginTop="16dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_suma_asegurada"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/inputSumaAsegurada" />
 
-            <Spinner
-                android:id="@+id/spinnerModelo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp" />
+                <EditText
+                    android:id="@+id/inputSumaAsegurada"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:inputType="numberDecimal"
+                    android:importantForAutofill="no" />
 
-            <EditText
-                android:id="@+id/inputAnio"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/vehiculo_anio"
-                android:inputType="number"
-                android:layout_marginTop="12dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_suma_asegurada_info"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/texto_secundario_size" />
 
-            <EditText
-                android:id="@+id/inputSumaAsegurada"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/vehiculo_suma_asegurada"
-                android:inputType="numberDecimal"
-                android:layout_marginTop="12dp" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/vehiculo_uso"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:labelFor="@id/inputUso" />
 
-            <EditText
-                android:id="@+id/inputUso"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/vehiculo_uso"
-                android:inputType="textCapWords"
-                android:layout_marginTop="12dp" />
+                <EditText
+                    android:id="@+id/inputUso"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:inputType="textCapWords"
+                    android:importantForAutofill="no" />
+
+            </LinearLayout>
+
+            <!-- Continuar -->
 
             <Button
                 android:id="@+id/btnContinuarVehiculo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:minHeight="@dimen/altura_minima_boton"
                 android:text="@string/btn_continuar"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="@dimen/margin_grande"
                 android:onClick="continuarVehiculo" />
 
         </LinearLayout>
