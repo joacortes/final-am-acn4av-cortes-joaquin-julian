@@ -1,10 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    tools:context=".PolizaEmitidaActivity">
 
     <ScrollView
         android:layout_width="0dp"
@@ -19,33 +23,58 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:gravity="center_vertical"
             android:padding="@dimen/padding_pantalla">
+
+            <!-- Icono de confirmación -->
+
+            <ImageView
+                android:layout_width="@dimen/imagen_formulario_size"
+                android:layout_height="@dimen/imagen_formulario_size"
+                android:layout_gravity="center_horizontal"
+                android:src="@drawable/ic_confirmacion"
+                android:importantForAccessibility="no" />
+
+            <!-- Encabezado -->
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/emitida_titulo"
                 android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
-                android:gravity="center" />
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_normal" />
+
+            <!-- Datos de la póliza -->
 
             <TextView
                 android:id="@+id/txtDatosPolizaEmitida"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/padding_pantalla"
+                android:layout_marginTop="@dimen/margin_grande"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
                 android:text="@string/emitida_cargando"
                 android:textSize="@dimen/texto_normal_size"
-                android:textIsSelectable="true" />
+                android:textColor="@color/texto_principal"
+                android:textIsSelectable="true"
+                android:accessibilityLiveRegion="polite"
+                android:lineSpacingExtra="@dimen/grosor_borde" />
+
+            <!-- Volver al inicio -->
 
             <Button
                 android:id="@+id/btnVolverInicio"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/padding_pantalla"
+                android:minHeight="@dimen/altura_minima_boton"
+                android:layout_marginTop="@dimen/margin_grande"
                 android:text="@string/emitida_volver_inicio" />
 
         </LinearLayout>
+
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

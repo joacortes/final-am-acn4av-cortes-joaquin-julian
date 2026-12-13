@@ -374,4 +374,7 @@
     <string name="detalle_estado_pendiente">Pendiente de emisión</string>
     <string name="detalle_estado_emitida">Póliza emitida</string>
     <string name="detalle_seccion_modificar">Modificar cotización</string>
+
+    <!-- Confirmación de guardado -->
+    <string name="guardada_subtitulo">La cotización se guardó correctamente.</string>
 </resources>
