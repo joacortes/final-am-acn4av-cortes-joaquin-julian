@@ -357,4 +357,11 @@
     <string name="resumen_descuento_importe">Descuento: %1$s%%</string>
     <string name="resumen_recargo_importe">Recargo: %1$s%%</string>
     <string name="resumen_comision_importe">Comisión productor: %1$s%% - %2$s</string>
+
+    <!-- Diseño de consultas -->
+    <string name="consulta_subtitulo">Buscá y gestioná tus cotizaciones</string>
+    <string name="consulta_seccion_busqueda">Buscar cotizaciones</string>
+    <string name="consulta_criterio">Criterio de búsqueda</string>
+    <string name="consulta_resultados">Resultados</string>
+    <string name="consulta_cantidad_resultados">Cotizaciones encontradas: %1$d</string>
 </resources>

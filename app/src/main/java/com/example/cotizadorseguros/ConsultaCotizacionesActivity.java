@@ -24,6 +24,8 @@ import java.text.Normalizer;
 
 import com.google.firebase.Timestamp;
 import java.text.SimpleDateFormat;
+import android.util.TypedValue;
+import androidx.core.content.ContextCompat;
 
 public class ConsultaCotizacionesActivity extends AppCompatActivity {
 
@@ -194,13 +196,7 @@ public class ConsultaCotizacionesActivity extends AppCompatActivity {
                     startActivity(intent);
                 });
 
-                contenedorCotizaciones.addView(
-                        btnDetalle,
-                        new LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                );
+
 
                 txtCotizacion.setText(getString(R.string.consulta_numero_tarjeta, documento.getId())
                         + "\n"
@@ -223,36 +219,81 @@ public class ConsultaCotizacionesActivity extends AppCompatActivity {
                         + "\nImporte comisión: " + comisionTexto
                 );
 
-                txtCotizacion.setTextIsSelectable(true);
-                txtCotizacion.setTextSize(16);
+                // Crear tarjeta de cotización
+                LinearLayout tarjetaCotizacion = new LinearLayout(this);
 
-                txtCotizacion.setPadding(
-                        16,
-                        16,
-                        16,
-                        16
-                );
+                tarjetaCotizacion.setOrientation(LinearLayout.VERTICAL);
 
-                txtCotizacion.setBackgroundResource(
+                tarjetaCotizacion.setBackgroundResource(
                         R.drawable.fondo_cotizacion
                 );
 
-                LinearLayout.LayoutParams parametros =
+                int padding = getResources().getDimensionPixelSize(
+                        R.dimen.padding_tarjeta
+                );
+
+                int margen = getResources().getDimensionPixelSize(
+                        R.dimen.margin_normal
+                );
+
+                tarjetaCotizacion.setPadding(
+                        padding,
+                        padding,
+                        padding,
+                        padding
+                );
+
+// Configurar texto de la cotización
+                txtCotizacion.setTextIsSelectable(true);
+
+                txtCotizacion.setTextSize(
+                        TypedValue.COMPLEX_UNIT_PX,
+                        getResources().getDimension(R.dimen.texto_normal_size)
+                );
+
+                txtCotizacion.setTextColor(
+                        ContextCompat.getColor(this, R.color.texto_principal)
+                );
+
+// Agregar datos a la tarjeta
+                tarjetaCotizacion.addView(
+                        txtCotizacion,
+                        new LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                        )
+                );
+
+                btnDetalle.setMinHeight(
+                        getResources().getDimensionPixelSize(
+                                R.dimen.altura_minima_boton
+                        )
+                );
+
+                LinearLayout.LayoutParams parametrosBoton =
                         new LinearLayout.LayoutParams(
                                 LinearLayout.LayoutParams.MATCH_PARENT,
                                 LinearLayout.LayoutParams.WRAP_CONTENT
                         );
 
-                parametros.setMargins(
-                        0,
-                        0,
-                        0,
-                        24
+                parametrosBoton.topMargin = margen;
+
+                tarjetaCotizacion.addView(
+                        btnDetalle,
+                        parametrosBoton
                 );
 
-                txtCotizacion.setLayoutParams(parametros);
+                LinearLayout.LayoutParams parametrosTarjeta =
+                        new LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT,
+                                LinearLayout.LayoutParams.WRAP_CONTENT
+                        );
+
+                parametrosTarjeta.bottomMargin = margen;
+
                 contenedorCotizaciones.addView(
-                        txtCotizacion
+                        tarjetaCotizacion,
+                        parametrosTarjeta
                 );
             }
 
@@ -260,7 +301,10 @@ public class ConsultaCotizacionesActivity extends AppCompatActivity {
             txtEstadoConsulta.setText(
                     coincidencias == 0
                             ? getString(R.string.consulta_sin_resultados)
-                            : ""
+                            : getString(
+                                R.string.consulta_cantidad_resultados,
+                                coincidencias
+                            )
             );
         })
         .addOnFailureListener(e -> {

@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    tools:context=".ConsultaCotizacionesActivity">
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,59 +25,118 @@
             android:orientation="vertical"
             android:padding="@dimen/padding_pantalla">
 
+            <!-- Encabezado -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/consulta_titulo"
                 android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
                 android:gravity="center" />
 
-            <Spinner
-                android:id="@+id/spinnerCriterioBusqueda"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:minHeight="@dimen/altura_minima_input"
-                android:entries="@array/consulta_criterios" />
+                android:text="@string/consulta_subtitulo"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_chico"
+                android:layout_marginBottom="@dimen/margin_grande" />
 
-            <EditText
-                android:id="@+id/inputBuscarCotizacion"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:minHeight="@dimen/altura_minima_input"
-                android:hint="@string/consulta_buscar_valor"
-                android:inputType="textNoSuggestions"
-                android:maxLines="1"
-                android:importantForAutofill="no" />
+            <!-- Buscador -->
 
-            <Button
-                android:id="@+id/btnBuscarCotizacion"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/consulta_buscar" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta">
 
-            <Button
-                android:id="@+id/btnVerTodasCotizaciones"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/consulta_seccion_busqueda"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/consulta_criterio"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/spinnerCriterioBusqueda" />
+
+                <Spinner
+                    android:id="@+id/spinnerCriterioBusqueda"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:entries="@array/consulta_criterios" />
+
+                <EditText
+                    android:id="@+id/inputBuscarCotizacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/consulta_buscar_valor"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:importantForAutofill="no" />
+
+                <Button
+                    android:id="@+id/btnBuscarCotizacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:text="@string/consulta_buscar" />
+
+                <Button
+                    android:id="@+id/btnVerTodasCotizaciones"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:layout_marginTop="@dimen/margin_chico"
+                    android:text="@string/consulta_ver_todas" />
+
+            </LinearLayout>
+
+            <!-- Resultados -->
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/consulta_ver_todas" />
+                android:text="@string/consulta_resultados"
+                android:textColor="@color/azul_principal"
+                android:textSize="@dimen/subtitulo_size"
+                android:textStyle="bold"
+                android:layout_marginTop="@dimen/margin_grande" />
 
             <TextView
                 android:id="@+id/txtEstadoConsulta"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal" />
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginTop="@dimen/margin_chico" />
 
             <LinearLayout
                 android:id="@+id/contenedorCotizaciones"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:orientation="vertical" />
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/margin_normal" />
 
         </LinearLayout>
+
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
