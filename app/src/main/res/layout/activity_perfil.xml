@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    tools:context=".PerfilActivity">
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -18,13 +23,16 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/padding_pantalla">
+
+            <!-- Encabezado -->
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/perfil_titulo"
-                android:textSize="28sp"
+                android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
                 android:gravity="center" />
 
@@ -32,65 +40,173 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/perfil_subtitulo"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
                 android:gravity="center"
-                android:layout_marginBottom="24dp" />
+                android:layout_marginTop="@dimen/margin_chico"
+                android:layout_marginBottom="@dimen/margin_grande" />
 
-            <EditText
-                android:id="@+id/inputNombre"
+            <!-- Datos personales -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/perfil_nombre"
-                android:inputType="textPersonName" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta">
 
-            <EditText
-                android:id="@+id/inputApellido"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_datos_personales"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_nombre"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/inputNombre" />
+
+                <EditText
+                    android:id="@+id/inputNombre"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/perfil_nombre"
+                    android:inputType="textPersonName" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_apellido"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_mediano"
+                    android:labelFor="@id/inputApellido" />
+
+                <EditText
+                    android:id="@+id/inputApellido"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/perfil_apellido"
+                    android:inputType="textPersonName" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_dni"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_mediano"
+                    android:labelFor="@id/inputDni" />
+
+                <EditText
+                    android:id="@+id/inputDni"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/perfil_dni"
+                    android:inputType="number" />
+
+            </LinearLayout>
+
+            <!-- Datos profesionales -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/perfil_apellido"
-                android:inputType="textPersonName" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <EditText
-                android:id="@+id/inputDni"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/perfil_dni"
-                android:inputType="number" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_datos_profesionales"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
 
-            <EditText
-                android:id="@+id/inputMatricula"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/perfil_matricula"
-                android:inputType="number" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_matricula"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/inputMatricula" />
 
-            <EditText
-                android:id="@+id/inputTelefono"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/perfil_telefono"
-                android:inputType="phone" />
+                <EditText
+                    android:id="@+id/inputMatricula"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/perfil_matricula"
+                    android:inputType="number" />
 
-            <EditText
-                android:id="@+id/inputEmail"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="@string/perfil_email"
-                android:inputType="textEmailAddress"
-                android:enabled="false" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_telefono"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_mediano"
+                    android:labelFor="@id/inputTelefono" />
+
+                <EditText
+                    android:id="@+id/inputTelefono"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/perfil_telefono"
+                    android:inputType="phone" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_email"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_mediano"
+                    android:labelFor="@id/inputEmail" />
+
+                <EditText
+                    android:id="@+id/inputEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/perfil_email"
+                    android:inputType="textEmailAddress"
+                    android:enabled="false" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perfil_email_info"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/texto_secundario_size" />
+
+            </LinearLayout>
+
+            <!-- Acciones -->
 
             <Button
                 android:id="@+id/btnGuardarPerfil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:minHeight="@dimen/altura_minima_boton"
+                android:layout_marginTop="@dimen/margin_grande"
                 android:text="@string/perfil_guardar"
                 android:onClick="guardarPerfil" />
+
+            <Button
+                android:id="@+id/btnVolverInicio"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/perfil_volver"
+                android:onClick="volverInicio" />
 
         </LinearLayout>
 

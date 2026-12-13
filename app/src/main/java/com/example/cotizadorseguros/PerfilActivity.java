@@ -179,4 +179,8 @@ public class PerfilActivity extends AppCompatActivity {
                 });
     }
 
+    public void volverInicio(View view) {
+        finish();
+    }
+
 }

@@ -299,4 +299,9 @@
     <string name="registro_volver_login">Volver al inicio de sesión</string>
 
     <string name="inicio_acciones">Acciones principales</string>
+
+    <string name="perfil_datos_personales">Datos personales</string>
+    <string name="perfil_datos_profesionales">Datos profesionales</string>
+    <string name="perfil_volver">Volver al inicio</string>
+    <string name="perfil_email_info">Correo asociado a tu cuenta</string>
 </resources>
