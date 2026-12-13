@@ -148,14 +148,13 @@ public class ResumenActivity extends AppCompatActivity {
         NumberFormat formatoMoneda = NumberFormat.getCurrencyInstance(new Locale("es", "AR"));
 
         txtResumenVehiculo.setText(getString(R.string.resumen_vehiculo, marca, modelo, anio, patente, uso));
-
         txtResumenCobertura.setText(cobertura);
         txtResumenSumaAsegurada.setText(formatoMoneda.format(sumaAsegurada));
         txtResumenPrima.setText(formatoMoneda.format(prima));
-        txtResumenPrimaBase.setText("Prima base: " + formatoMoneda.format(primaBase));
-        txtResumenDescuento.setText("Descuento: " + descuento + "%");
-        txtResumenRecargo.setText("Recargo: " + recargo + "%");
-        txtResumenComision.setText("Comisión productor: " + porcentajeComision + "% - " + formatoMoneda.format(comision));
+        txtResumenPrimaBase.setText(getString(R.string.condiciones_prima_base_importe, formatoMoneda.format(primaBase)));
+        txtResumenDescuento.setText(getString(R.string.resumen_descuento_importe, String.valueOf(descuento)));
+        txtResumenRecargo.setText(getString(R.string.resumen_recargo_importe, String.valueOf(recargo)));
+        txtResumenComision.setText(getString(R.string.resumen_comision_importe, String.valueOf(porcentajeComision), formatoMoneda.format(comision)));
 
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main),

@@ -7,6 +7,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
     tools:context=".ResumenActivity">
 
     <ScrollView
@@ -22,130 +23,245 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/padding_pantalla">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Resumen de Cotización"
-                android:textSize="28sp"
+                android:text="@string/cotizacion_titulo"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
+                android:gravity="center" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/cotizacion_paso_resumen"
+                android:textColor="@color/azul_secundario"
                 android:textStyle="bold"
                 android:gravity="center"
-                android:layout_marginBottom="24dp" />
+                android:layout_marginTop="@dimen/margin_chico" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="ASEGURADO"
+                android:text="@string/resumen_titulo"
+                android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
-                android:textSize="18sp" />
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:layout_marginBottom="@dimen/margin_grande" />
 
-            <TextView
-                android:id="@+id/txtResumenAsegurado"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta">
 
-            <TextView
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_seccion_asegurado"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtResumenAsegurado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:layout_marginTop="@dimen/margin_chico" />
+
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="VEHÍCULO"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:layout_marginTop="24dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <TextView
-                android:id="@+id/txtResumenVehiculo"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_seccion_poliza"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtResumenPoliza"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:layout_marginTop="@dimen/margin_chico" />
+
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <TextView
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_seccion_vehiculo"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtResumenVehiculo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:layout_marginTop="@dimen/margin_chico" />
+
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="COBERTURA"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:layout_marginTop="24dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <TextView
-                android:id="@+id/txtResumenCobertura"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_seccion_cobertura"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtResumenCobertura"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:layout_marginTop="@dimen/margin_chico" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/grosor_borde"
+                    android:background="@color/borde_tarjeta"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_seccion_suma_asegurada"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/texto_normal_size" />
+
+                <TextView
+                    android:id="@+id/txtResumenSumaAsegurada"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold"
+                    android:layout_marginTop="@dimen/margin_chico" />
+
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_seccion_condiciones"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="SUMA ASEGURADA"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:layout_marginTop="24dp" />
+                <TextView
+                    android:id="@+id/txtResumenPrimaBase"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size" />
 
-            <TextView
-                android:id="@+id/txtResumenSumaAsegurada"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                <TextView
+                    android:id="@+id/txtResumenDescuento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:layout_marginTop="@dimen/margin_chico" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="PRIMA"
-                android:textStyle="bold"
-                android:textSize="18sp"
-                android:layout_marginTop="24dp" />
+                <TextView
+                    android:id="@+id/txtResumenRecargo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:layout_marginTop="@dimen/margin_chico" />
 
-            <TextView
-                android:id="@+id/txtResumenPrima"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                android:layout_marginTop="8dp" />
+                <TextView
+                    android:id="@+id/txtResumenComision"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/verde_exito"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:textStyle="bold"
+                    android:layout_marginTop="@dimen/margin_chico" />
 
-            <TextView
-                android:id="@+id/txtResumenPrimaBase"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/grosor_borde"
+                    android:background="@color/borde_tarjeta"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:layout_marginBottom="@dimen/margin_normal" />
 
-            <TextView
-                android:id="@+id/txtResumenDescuento"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/resumen_seccion_prima_final"
+                    android:textColor="@color/texto_secundario"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:gravity="center" />
 
-            <TextView
-                android:id="@+id/txtResumenRecargo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
+                <TextView
+                    android:id="@+id/txtResumenPrima"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/titulo_size"
+                    android:textStyle="bold"
+                    android:gravity="center"
+                    android:layout_marginTop="@dimen/margin_chico" />
 
-            <TextView
-                android:id="@+id/txtResumenComision"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/padding_pantalla"
-                android:text="@string/resumen_seccion_poliza"
-                android:textStyle="bold"
-                android:textSize="@dimen/subtitulo_size" />
-
-            <TextView
-                android:id="@+id/txtResumenPoliza"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_chico"
-                android:textSize="@dimen/texto_normal_size" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnGuardarCotizacion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Guardar cotización"
-                android:layout_marginTop="24dp"
+                android:minHeight="@dimen/altura_minima_boton"
+                android:text="@string/resumen_btn_guardar"
+                android:layout_marginTop="@dimen/margin_grande"
                 android:onClick="guardarCotizacion" />
 
         </LinearLayout>

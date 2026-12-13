@@ -341,4 +341,20 @@
     <string name="condiciones_prima_base_importe">Prima base: %1$s</string>
     <string name="condiciones_prima_final_importe">Prima final: %1$s</string>
     <string name="condiciones_comision_importe">Comisión productor: %1$s</string>
+
+    <!-- Diseño del resumen -->
+    <string name="cotizacion_paso_resumen">Paso 6 de 6</string>
+    <string name="resumen_titulo">Resumen de cotización</string>
+    <string name="resumen_seccion_asegurado">Asegurado</string>
+    <string name="resumen_seccion_vehiculo">Vehículo</string>
+    <string name="resumen_seccion_cobertura">Cobertura</string>
+    <string name="resumen_seccion_suma_asegurada">Suma asegurada</string>
+    <string name="resumen_seccion_condiciones">Condiciones comerciales</string>
+    <string name="resumen_seccion_prima_final">Prima final</string>
+    <string name="resumen_btn_guardar">Guardar cotización</string>
+
+    <!-- Importes y porcentajes del resumen -->
+    <string name="resumen_descuento_importe">Descuento: %1$s%%</string>
+    <string name="resumen_recargo_importe">Recargo: %1$s%%</string>
+    <string name="resumen_comision_importe">Comisión productor: %1$s%% - %2$s</string>
 </resources>
