@@ -3,13 +3,17 @@
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    tools:context=".CondicionesComercialesActivity">
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -19,80 +23,191 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:padding="24dp">
+            android:padding="@dimen/padding_pantalla">
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Condiciones Comerciales"
-                android:textSize="28sp"
-                android:textStyle="bold"
+                android:text="@string/cotizacion_titulo"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
                 android:gravity="center" />
 
             <TextView
-                android:id="@+id/txtPrimaBase"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Prima base"
+                android:text="@string/cotizacion_paso_condiciones"
+                android:textColor="@color/azul_secundario"
                 android:textStyle="bold"
-                android:layout_marginTop="24dp" />
-
-            <EditText
-                android:id="@+id/inputDescuento"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="Descuento %"
-                android:inputType="numberDecimal"
-                android:layout_marginTop="20dp" />
-
-            <EditText
-                android:id="@+id/inputRecargo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="Recargo %"
-                android:inputType="numberDecimal"
-                android:layout_marginTop="12dp" />
-
-            <EditText
-                android:id="@+id/inputComision"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
-                android:hint="Comisión productor %"
-                android:inputType="numberDecimal"
-                android:layout_marginTop="12dp" />
-
-            <Button
-                android:id="@+id/btnCalcular"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Calcular"
-                android:layout_marginTop="24dp"
-                android:onClick="calcularCondiciones" />
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_chico" />
 
             <TextView
-                android:id="@+id/txtPrimaFinal"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Prima final"
+                android:text="@string/condiciones_titulo"
+                android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
-                android:layout_marginTop="24dp" />
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_normal"
+                android:layout_marginBottom="@dimen/margin_grande" />
 
-            <TextView
-                android:id="@+id/txtComisionCalculada"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Comisión"
-                android:layout_marginTop="12dp" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta">
+
+                <TextView
+                    android:id="@+id/txtPrimaBase"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/condiciones_prima_base"
+                    android:textSize="@dimen/estadistica_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/condiciones_ajustes"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/condiciones_descuento"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/inputDescuento" />
+
+                <EditText
+                    android:id="@+id/inputDescuento"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:inputType="numberDecimal"
+                    android:importantForAutofill="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/condiciones_recargo"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:labelFor="@id/inputRecargo" />
+
+                <EditText
+                    android:id="@+id/inputRecargo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:inputType="numberDecimal"
+                    android:importantForAutofill="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/condiciones_comision"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:labelFor="@id/inputComision" />
+
+                <EditText
+                    android:id="@+id/inputComision"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:inputType="numberDecimal"
+                    android:importantForAutofill="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/condiciones_info_porcentajes"
+                    android:textSize="@dimen/texto_secundario_size"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginTop="@dimen/margin_chico" />
+
+                <Button
+                    android:id="@+id/btnCalcular"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:text="@string/condiciones_calcular"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:onClick="calcularCondiciones" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/condiciones_resultado"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/txtPrimaFinal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/prima_pendiente"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/estadistica_size"
+                    android:textStyle="bold"
+                    android:accessibilityLiveRegion="polite"
+                    android:layout_marginTop="@dimen/margin_normal" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/grosor_borde"
+                    android:background="@color/borde_tarjeta"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:id="@+id/txtComisionCalculada"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/comision_pendiente"
+                    android:textColor="@color/verde_exito"
+                    android:textSize="@dimen/texto_normal_size"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnContinuarCondiciones"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Continuar"
-                android:layout_marginTop="24dp"
+                android:minHeight="@dimen/altura_minima_boton"
+                android:text="@string/btn_continuar"
+                android:layout_marginTop="@dimen/margin_grande"
                 android:onClick="continuarCondiciones" />
 
         </LinearLayout>

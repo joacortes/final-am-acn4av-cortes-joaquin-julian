@@ -326,4 +326,19 @@
     <string name="cotizacion_paso_cobertura">Paso 4 de 6</string>
     <string name="cobertura_seccion_opciones">Coberturas disponibles</string>
     <string name="cobertura_seccion_resultado">Resultado de la cotización</string>
+
+    <!-- Condiciones comerciales -->
+    <string name="cotizacion_paso_condiciones">Paso 5 de 6</string>
+    <string name="condiciones_titulo">Condiciones comerciales</string>
+    <string name="condiciones_prima_base">Prima base</string>
+    <string name="condiciones_ajustes">Ajustes comerciales</string>
+    <string name="condiciones_descuento">Descuento (%)</string>
+    <string name="condiciones_recargo">Recargo (%)</string>
+    <string name="condiciones_comision">Comisión del productor (%)</string>
+    <string name="condiciones_calcular">Calcular</string>
+    <string name="condiciones_resultado">Resultado del cálculo</string>
+    <string name="condiciones_info_porcentajes">Los campos vacíos se consideran como 0%</string>
+    <string name="condiciones_prima_base_importe">Prima base: %1$s</string>
+    <string name="condiciones_prima_final_importe">Prima final: %1$s</string>
+    <string name="condiciones_comision_importe">Comisión productor: %1$s</string>
 </resources>

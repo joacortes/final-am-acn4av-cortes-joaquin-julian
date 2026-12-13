@@ -51,7 +51,7 @@ public class CondicionesComercialesActivity
         primaBase = datosAnteriores.getDoubleExtra("prima", 0);
         NumberFormat moneda = NumberFormat.getCurrencyInstance(new Locale("es", "AR"));
 
-        txtPrimaBase.setText("Prima base: " + moneda.format(primaBase));
+        txtPrimaBase.setText(getString(R.string.condiciones_prima_base_importe, moneda.format(primaBase)));
 
         if (savedInstanceState == null && datosAnteriores.hasExtra("cotizacionId")) {
             inputDescuento.setText(
@@ -98,9 +98,9 @@ public class CondicionesComercialesActivity
 
             NumberFormat moneda = NumberFormat.getCurrencyInstance(new Locale("es", "AR"));
 
-            txtPrimaFinal.setText("Prima final: " + moneda.format(primaFinal));
+            txtPrimaFinal.setText(getString(R.string.condiciones_prima_final_importe, moneda.format(primaFinal)));
 
-            txtComisionCalculada.setText("Comisión productor: " + moneda.format(comisionCalculada));
+            txtComisionCalculada.setText(getString(R.string.condiciones_comision_importe, moneda.format(comisionCalculada)));
 
             return true;
 
