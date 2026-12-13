@@ -1,14 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    tools:context=".ConsultaPolizasActivity">
 
     <ScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
+        android:fillViewport="true"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -20,65 +25,130 @@
             android:orientation="vertical"
             android:padding="@dimen/padding_pantalla">
 
+            <!-- Encabezado -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/polizas_titulo"
                 android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
                 android:textStyle="bold"
                 android:gravity="center" />
 
-            <Spinner
-                android:id="@+id/spinnerCriterioPolizas"
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:minHeight="@dimen/altura_minima_input"
-                android:entries="@array/polizas_criterios" />
+                android:text="@string/polizas_subtitulo"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_chico"
+                android:layout_marginBottom="@dimen/margin_grande" />
 
-            <EditText
-                android:id="@+id/inputBuscarPoliza"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/altura_minima_input"
-                android:hint="@string/polizas_buscar_valor"
-                android:inputType="textNoSuggestions"
-                android:maxLines="1"
-                android:importantForAutofill="no" />
+            <!-- Buscador -->
 
-            <Button
-                android:id="@+id/btnBuscarPoliza"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/polizas_buscar" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta">
 
-            <Button
-                android:id="@+id/btnVerTodasPolizas"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/polizas_seccion_busqueda"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textColor="@color/azul_principal"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/consulta_criterio"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/spinnerCriterioPolizas" />
+
+                <Spinner
+                    android:id="@+id/spinnerCriterioPolizas"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:entries="@array/polizas_criterios" />
+
+                <EditText
+                    android:id="@+id/inputBuscarPoliza"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:hint="@string/polizas_buscar_valor"
+                    android:inputType="textNoSuggestions"
+                    android:maxLines="1"
+                    android:importantForAutofill="no" />
+
+                <Button
+                    android:id="@+id/btnBuscarPoliza"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:text="@string/polizas_buscar" />
+
+                <Button
+                    android:id="@+id/btnVerTodasPolizas"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_boton"
+                    android:layout_marginTop="@dimen/margin_chico"
+                    android:text="@string/polizas_ver_todas" />
+
+            </LinearLayout>
+
+            <!-- Resultados -->
+
+            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/polizas_ver_todas" />
+                android:text="@string/consulta_resultados"
+                android:textSize="@dimen/subtitulo_size"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:layout_marginTop="@dimen/margin_grande" />
 
             <TextView
                 android:id="@+id/txtEstadoPolizas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/polizas_cargando" />
+                android:text="@string/polizas_cargando"
+                android:textSize="@dimen/texto_secundario_size"
+                android:textColor="@color/texto_secundario"
+                android:accessibilityLiveRegion="polite"
+                android:layout_marginTop="@dimen/margin_chico" />
 
             <LinearLayout
                 android:id="@+id/contenedorPolizas"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:orientation="vertical" />
+                android:orientation="vertical"
+                android:layout_marginTop="@dimen/margin_normal" />
+
+            <!-- Volver al inicio -->
 
             <Button
                 android:id="@+id/btnVolverInicio"
+                style="@style/Widget.Material3.Button.TextButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/polizas_volver" />
+                android:minHeight="@dimen/altura_minima_boton"
+                android:text="@string/polizas_volver"
+                android:layout_marginTop="@dimen/margin_normal" />
 
         </LinearLayout>
+
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

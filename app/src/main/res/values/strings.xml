@@ -364,4 +364,9 @@
     <string name="consulta_criterio">Criterio de búsqueda</string>
     <string name="consulta_resultados">Resultados</string>
     <string name="consulta_cantidad_resultados">Cotizaciones encontradas: %1$d</string>
+
+    <!-- Diseño de consulta de pólizas -->
+    <string name="polizas_subtitulo">Buscá y consultá tus pólizas emitidas</string>
+    <string name="polizas_seccion_busqueda">Buscar pólizas</string>
+    <string name="polizas_cantidad_resultados">Pólizas encontradas: %1$d</string>
 </resources>

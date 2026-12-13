@@ -28,6 +28,7 @@ import android.widget.Spinner;
 import com.google.firebase.firestore.Query;
 
 import java.text.Normalizer;
+import androidx.core.content.ContextCompat;
 
 public class ConsultaPolizasActivity extends AppCompatActivity {
 
@@ -162,7 +163,10 @@ public class ConsultaPolizasActivity extends AppCompatActivity {
                     txtEstadoPolizas.setText(
                             coincidencias == 0
                                     ? getString(R.string.polizas_sin_resultados)
-                                    : ""
+                                    : getString(
+                                    R.string.polizas_cantidad_resultados,
+                                    coincidencias
+                            )
                     );
                 })
                 .addOnFailureListener(e -> {
@@ -208,6 +212,10 @@ public class ConsultaPolizasActivity extends AppCompatActivity {
         tarjeta.setBackgroundResource(R.drawable.fondo_cotizacion);
 
         int padding = getResources().getDimensionPixelSize(
+                R.dimen.padding_tarjeta
+        );
+
+        int margen = getResources().getDimensionPixelSize(
                 R.dimen.margin_normal
         );
 
@@ -219,6 +227,12 @@ public class ConsultaPolizasActivity extends AppCompatActivity {
                 TypedValue.COMPLEX_UNIT_PX,
                 getResources().getDimension(R.dimen.texto_normal_size)
         );
+
+        resumen.setTextColor(
+                ContextCompat.getColor(this, R.color.texto_principal)
+        );
+
+        resumen.setTextIsSelectable(true);
 
         resumen.setText(
                 getString(
@@ -250,25 +264,44 @@ public class ConsultaPolizasActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        tarjeta.addView(resumen);
-
+        // Agregar información de la póliza
         tarjeta.addView(
-                btnDetalle,
+                resumen,
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                 )
         );
 
-        LinearLayout.LayoutParams parametros =
+        // Configurar botón de detalle
+        btnDetalle.setMinHeight(
+                getResources().getDimensionPixelSize(
+                        R.dimen.altura_minima_boton
+                )
+        );
+
+        LinearLayout.LayoutParams parametrosBoton =
                 new LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                 );
 
-        parametros.bottomMargin = padding;
+        parametrosBoton.topMargin = margen;
 
-        contenedorPolizas.addView(tarjeta, parametros);
+        // Agregar botón dentro de la tarjeta
+        tarjeta.addView(btnDetalle, parametrosBoton);
+
+        // Configurar separación entre tarjetas
+        LinearLayout.LayoutParams parametrosTarjeta =
+                new LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                );
+
+        parametrosTarjeta.bottomMargin = margen;
+
+        // Agregar tarjeta al listado
+        contenedorPolizas.addView(tarjeta, parametrosTarjeta);
     }
 
     private String texto(
