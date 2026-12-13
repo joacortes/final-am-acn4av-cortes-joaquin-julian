@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    tools:context=".PolizaActivity">
 
     <ScrollView
         android:layout_width="0dp"
@@ -22,96 +25,180 @@
             android:orientation="vertical"
             android:padding="@dimen/padding_pantalla">
 
+            <!-- Encabezado -->
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/poliza_titulo"
-                android:textSize="@dimen/titulo_size"
-                android:textStyle="bold"
+                android:text="@string/cotizacion_titulo"
+                android:textColor="@color/texto_secundario"
+                android:textSize="@dimen/texto_secundario_size"
                 android:gravity="center" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/poliza_vigencia"
-                android:labelFor="@id/inputVigencia" />
-
-            <EditText
-                android:id="@+id/inputVigencia"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/altura_minima_input"
-                android:hint="@string/poliza_seleccionar_fecha"
-                android:inputType="none"
-                android:focusable="false"
-                android:clickable="true"
-                android:importantForAutofill="no" />
+                android:text="@string/cotizacion_paso_poliza"
+                android:textColor="@color/azul_secundario"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:layout_marginTop="@dimen/margin_chico" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:text="@string/poliza_titulo"
+                android:textSize="@dimen/titulo_size"
+                android:textColor="@color/azul_principal"
+                android:textStyle="bold"
+                android:gravity="center"
                 android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/poliza_duracion"
-                android:labelFor="@id/spinnerDuracion" />
+                android:layout_marginBottom="@dimen/margin_grande" />
 
-            <Spinner
-                android:id="@+id/spinnerDuracion"
+            <!-- Vigencia -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="@dimen/altura_minima_input"
-                android:entries="@array/poliza_duraciones" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta">
 
-            <TextView
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/poliza_seccion_vigencia"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/poliza_vigencia"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/inputVigencia" />
+
+                <EditText
+                    android:id="@+id/inputVigencia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:hint="@string/poliza_seleccionar_fecha"
+                    android:inputType="none"
+                    android:focusable="false"
+                    android:clickable="true"
+                    android:importantForAutofill="no" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:text="@string/poliza_duracion"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/spinnerDuracion" />
+
+                <Spinner
+                    android:id="@+id/spinnerDuracion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:entries="@array/poliza_duraciones" />
+
+            </LinearLayout>
+
+            <!-- Condiciones de contratación -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/poliza_forma_pago"
-                android:labelFor="@id/spinnerFormaPago" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <Spinner
-                android:id="@+id/spinnerFormaPago"
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/poliza_seccion_contratacion"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="@dimen/margin_normal" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/poliza_forma_pago"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/spinnerFormaPago" />
+
+                <Spinner
+                    android:id="@+id/spinnerFormaPago"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:entries="@array/poliza_formas_pago" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_normal"
+                    android:text="@string/poliza_condicion_impositiva"
+                    android:textColor="@color/texto_secundario"
+                    android:labelFor="@id/spinnerCondicionImpositiva" />
+
+                <Spinner
+                    android:id="@+id/spinnerCondicionImpositiva"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="@dimen/altura_minima_input"
+                    android:entries="@array/poliza_condiciones_impositivas" />
+
+            </LinearLayout>
+
+            <!-- Productor -->
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="@dimen/altura_minima_input"
-                android:entries="@array/poliza_formas_pago" />
+                android:orientation="vertical"
+                android:background="@drawable/fondo_cotizacion"
+                android:padding="@dimen/padding_tarjeta"
+                android:layout_marginTop="@dimen/margin_normal">
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/poliza_condicion_impositiva"
-                android:labelFor="@id/spinnerCondicionImpositiva" />
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/poliza_productor"
+                    android:textColor="@color/azul_principal"
+                    android:textSize="@dimen/subtitulo_size"
+                    android:textStyle="bold" />
 
-            <Spinner
-                android:id="@+id/spinnerCondicionImpositiva"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:minHeight="@dimen/altura_minima_input"
-                android:entries="@array/poliza_condiciones_impositivas" />
+                <TextView
+                    android:id="@+id/txtProductorPoliza"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/margin_chico"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="@dimen/texto_normal_size"
+                    tools:text="productor@ejemplo.com" />
 
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
-                android:text="@string/poliza_productor"
-                android:textStyle="bold" />
+            </LinearLayout>
 
-            <TextView
-                android:id="@+id/txtProductorPoliza"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_chico"
-                tools:text="productor@ejemplo.com" />
+            <!-- Continuar -->
 
             <Button
                 android:id="@+id/btnContinuarPoliza"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/margin_normal"
+                android:minHeight="@dimen/altura_minima_boton"
+                android:layout_marginTop="@dimen/margin_grande"
                 android:text="@string/poliza_continuar" />
 
         </LinearLayout>
+
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
