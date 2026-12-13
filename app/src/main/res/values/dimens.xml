@@ -24,4 +24,5 @@
     <dimen name="grosor_borde">1dp</dimen>
     <dimen name="padding_tarjeta">16dp</dimen>
 
+    <dimen name="imagen_formulario_size">80dp</dimen>
 </resources>
