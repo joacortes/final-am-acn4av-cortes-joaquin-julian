@@ -321,4 +321,9 @@
     <string name="vehiculo_seccion_identificacion">Identificación del vehículo</string>
     <string name="vehiculo_seccion_riesgo">Características del riesgo</string>
     <string name="vehiculo_suma_asegurada_info">Ingresá el valor del vehículo en pesos argentinos</string>
+
+    <!-- Diseño de selección de cobertura -->
+    <string name="cotizacion_paso_cobertura">Paso 4 de 6</string>
+    <string name="cobertura_seccion_opciones">Coberturas disponibles</string>
+    <string name="cobertura_seccion_resultado">Resultado de la cotización</string>
 </resources>
