@@ -7,7 +7,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo_pantalla"
+
     tools:context=".PerfilActivity">
 
     <ScrollView
@@ -76,8 +76,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
-                    android:hint="@string/perfil_nombre"
-                    android:inputType="textPersonName" />
+                    android:inputType="textPersonName"
+                    android:autofillHints="personGivenName" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -92,8 +92,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
-                    android:hint="@string/perfil_apellido"
-                    android:inputType="textPersonName" />
+                    android:inputType="textPersonName"
+                    android:autofillHints="personFamilyName"/>
 
                 <TextView
                     android:layout_width="match_parent"
@@ -108,8 +108,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
-                    android:hint="@string/perfil_dni"
-                    android:inputType="number" />
+                    android:inputType="number"
+                    android:importantForAutofill="no" />
 
             </LinearLayout>
 
@@ -144,8 +144,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
-                    android:hint="@string/perfil_matricula"
-                    android:inputType="number" />
+                    android:inputType="number"
+                    android:importantForAutofill="no" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -160,8 +160,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
-                    android:hint="@string/perfil_telefono"
-                    android:inputType="phone" />
+                    android:inputType="phone"
+                    android:autofillHints="phone" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -176,9 +176,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
-                    android:hint="@string/perfil_email"
                     android:inputType="textEmailAddress"
-                    android:enabled="false" />
+                    android:enabled="false"
+                    android:importantForAutofill="no" />
 
                 <TextView
                     android:layout_width="match_parent"

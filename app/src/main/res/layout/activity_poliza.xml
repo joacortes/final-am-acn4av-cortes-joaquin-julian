@@ -7,7 +7,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo_pantalla"
+
     tools:context=".PolizaActivity">
 
     <ScrollView
@@ -85,9 +85,10 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
-                    android:hint="@string/poliza_seleccionar_fecha"
                     android:inputType="none"
-                    android:focusable="false"
+                    android:focusable="true"
+                    android:cursorVisible="false"
+                    android:showSoftInputOnFocus="false"
                     android:clickable="true"
                     android:importantForAutofill="no" />
 

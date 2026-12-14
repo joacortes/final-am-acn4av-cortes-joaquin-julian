@@ -7,7 +7,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/fondo_pantalla"
+
     tools:context=".LoginActivity">
 
     <ScrollView
@@ -68,7 +68,8 @@
                     android:layout_height="wrap_content"
                     android:minHeight="@dimen/altura_minima_input"
                     android:hint="@string/hint_email"
-                    android:inputType="textEmailAddress" />
+                    android:inputType="textEmailAddress"
+                    android:autofillHints="username" />
 
                 <EditText
                     android:id="@+id/inputPassword"
@@ -77,7 +78,8 @@
                     android:minHeight="@dimen/altura_minima_input"
                     android:hint="@string/hint_password"
                     android:inputType="textPassword"
-                    android:layout_marginTop="@dimen/margin_mediano" />
+                    android:layout_marginTop="@dimen/margin_mediano"
+                    android:autofillHints="password" />
 
                 <Button
                     android:id="@+id/btnIngresar"
