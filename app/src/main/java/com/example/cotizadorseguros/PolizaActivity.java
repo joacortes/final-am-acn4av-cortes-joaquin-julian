@@ -46,6 +46,8 @@ public class PolizaActivity extends AppCompatActivity {
         }
 
         inputVigencia = findViewById(R.id.inputVigencia);
+        inputVigencia.setShowSoftInputOnFocus(false);
+        inputVigencia.setKeyListener(null);
         spinnerDuracion = findViewById(R.id.spinnerDuracion);
         spinnerFormaPago = findViewById(R.id.spinnerFormaPago);
         spinnerCondicionImpositiva = findViewById(R.id.spinnerCondicionImpositiva);
