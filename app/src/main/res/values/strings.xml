@@ -1,4 +1,6 @@
-<resources>
+<resources
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:locale="es">
     <string name="app_name">Cotizador Seguros</string>
     <string name="titulo_asegurado">Datos del asegurado</string>
     <string name="subtitulo_tipo_persona">Tipo de persona</string>
@@ -18,7 +20,7 @@
     <string name="hint_email">Email</string>
     <string name="hint_telefono">Teléfono</string>
 
-    <string name="hint_telefono_adicional">Teléfono adicional</string>
+
 
     <string name="subtitulo_domicilio">Domicilio</string>
     <string name="hint_calle">Calle</string>
@@ -57,7 +59,7 @@
     <!-- Datos de la póliza -->
     <string name="poliza_titulo">Datos de la póliza</string>
     <string name="poliza_vigencia">Inicio de vigencia</string>
-    <string name="poliza_seleccionar_fecha">Seleccioná una fecha</string>
+
     <string name="poliza_duracion">Duración</string>
     <string name="poliza_forma_pago">Forma de pago</string>
     <string name="poliza_condicion_impositiva">Condición impositiva</string>
@@ -278,7 +280,7 @@
     <string name="inicio_total_primas">Primas emitidas: %1$s</string>
     <string name="inicio_total_comisiones">Comisiones: %1$s</string>
     <string name="inicio_error_estadisticas">Error al cargar las estadísticas</string>
-    <string name="inicio_cargando_estadisticas">Cargando estadísticas...</string>
+    <string name="inicio_cargando_estadisticas">Cargando estadísticas…</string>
     <string name="consulta_fecha_creacion">Fecha de creación: %1$s</string>
 
     <!-- Validaciones del asegurado -->
