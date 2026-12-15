@@ -198,26 +198,23 @@ public class ConsultaCotizacionesActivity extends AppCompatActivity {
 
 
 
-                txtCotizacion.setText(getString(R.string.consulta_numero_tarjeta, documento.getId())
-                        + "\n"
-                        + getString(R.string.consulta_fecha_creacion, fechaCreacionTexto)
-                        + "\n\n"
-                        + asegurado
-                        + "\n"
-                        + marca + " " + modelo
-                        + "\nPatente: " + patente
-                        + "\n"
-                        + "\nSuma asegurada: " + sumaAseguradaTexto
-                        + "\nCobertura: " + cobertura
-                        + "\n"
-                        + "\nPrima base: " + primaBaseTexto
-                        + "\nDescuento: " + descuentoTexto
-                        + "\nRecargo: " + recargoTexto
-                        + "\nPrima final: " + primaTexto
-                        + "\n"
-                        + "\nComisión: " + porcentajeComisionTexto
-                        + "\nImporte comisión: " + comisionTexto
-                );
+                txtCotizacion.setText(getString(
+                        R.string.consulta_detalle_tarjeta,
+                        getString(R.string.consulta_numero_tarjeta, documento.getId()),
+                        getString(R.string.consulta_fecha_creacion, fechaCreacionTexto),
+                        asegurado,
+                        marca,
+                        modelo,
+                        patente,
+                        sumaAseguradaTexto,
+                        cobertura,
+                        primaBaseTexto,
+                        descuentoTexto,
+                        recargoTexto,
+                        primaTexto,
+                        porcentajeComisionTexto,
+                        comisionTexto
+                ));
 
                 // Crear tarjeta de cotización
                 LinearLayout tarjetaCotizacion = new LinearLayout(this);

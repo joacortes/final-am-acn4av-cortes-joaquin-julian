@@ -40,10 +40,15 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
-    implementation(platform("com.google.firebase:firebase-bom:35.1.0"))
-    implementation("com.google.firebase:firebase-auth")
-    implementation("com.google.firebase:firebase-firestore")
-    implementation("com.github.bumptech.glide:glide:5.0.9")
-    implementation("com.squareup.okhttp3:okhttp:5.4.0")
-    implementation("com.google.code.gson:gson:2.15.0")
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+
+    // Carga de imágenes
+    implementation(libs.glide)
+
+    // Consumo de API
+    implementation(libs.okhttp)
+    implementation(libs.gson)
 }

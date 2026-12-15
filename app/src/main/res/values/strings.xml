@@ -379,4 +379,6 @@
     <string name="guardada_subtitulo">La cotización se guardó correctamente.</string>
 
     <string name="btn_agregar_telefono">+ Agregar teléfono</string>
+
+    <string name="consulta_detalle_tarjeta">%1$s\n%2$s\n\n%3$s\n%4$s %5$s\nPatente: %6$s\n\nSuma asegurada: %7$s\nCobertura: %8$s\n\nPrima base: %9$s\nDescuento: %10$s\nRecargo: %11$s\nPrima final: %12$s\n\nComisión: %13$s\nImporte comisión: %14$s</string>
 </resources>
